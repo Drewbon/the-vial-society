@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout | The Vial Society</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="index.html"><span class="mark">V</span> THE VIAL SOCIETY</a><a href="index.html#catalog">Back to catalog</a></header>
+<main class="section"><p class="eyebrow">ORDER DETAILS</p><h1>Checkout</h1>
+<div class="checkout-grid"><form id="checkout-form" class="card admin-form">
+<h2>Shipping address</h2>
+<label>Full name<input name="name" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+<label>Street address<input name="street" autocomplete="street-address" required></label>
+<label>Apartment or unit<input name="unit"></label>
+<label>City<input name="city" autocomplete="address-level2" required></label>
+<label>State or region<input name="region" autocomplete="address-level1" required></label>
+<label>Postal code<input name="postal" autocomplete="postal-code" required></label>
+<label>Country<input name="country" autocomplete="country-name" required></label>
+<h2>Payment</h2>
+<label>Payment method<select name="method"><option value="Hosted payment">Hosted payment</option><option value="Arrange via WhatsApp">Arrange via WhatsApp</option></select></label>
+<p class="muted">Card details are entered on the payment provider’s page.</p>
+<button class="button" type="submit">Continue</button><button class="button" type="button" id="whatsapp">Send order via WhatsApp</button>
+<p id="checkout-message" role="status"></p></form>
+<aside class="card"><h2>Order summary</h2><div id="order-summary"></div><p id="order-total"></p></aside></div></main>
+<script src="catalog-data.js"></script><script src="checkout.js"></script></body></html>

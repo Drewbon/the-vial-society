@@ -36,6 +36,11 @@ function renderCatalog() {
     const price = document.createElement('strong'); price.textContent = money(p.price);
     const purchase = button(p.stock ? 'Add to basket' : 'Out of stock', () => { add(p.id, 1); el('basket').showModal(); });
     purchase.disabled = !p.stock;
+    if (p.image_url) {
+      const img = document.createElement('img'); img.className = 'catalog-image';
+      img.alt = p.name; img.loading = 'lazy'; img.src = p.image_url;
+      img.onerror = () => img.remove(); card.append(img);
+    }
     card.append(tag, title, desc, price, purchase);
     el('cards').append(card);
   });

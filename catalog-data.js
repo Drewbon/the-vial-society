@@ -14,3 +14,10 @@ const catalog = [
  ['Mota-C','10 mg',20], ['Lipo-C + B12','10 ml',20], ['Semax','5 mg',15], ['Semax','10 mg',20],
  ['BAC Water','3 ml',6], ['BAC Water','10 ml',8], ['AA (Acetic Acid Water)','3 ml',6]
 ];
+function normalizeCatalogEntry(entry, i) {
+  if (!Array.isArray(entry)) return entry;
+  const [name, size, price, stock = true] = entry;
+  return {id:String(i), name:name + ' · ' + size,
+    category:/water|prep kit/i.test(name) ? 'Supplies' : 'Products',
+    description:'', price, stock, image_url:''};
+}

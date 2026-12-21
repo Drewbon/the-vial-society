@@ -92,3 +92,13 @@ a('import').onchange = async e => {
   e.target.value='';
 };
 render();
+
+// Refresh after returning to a cached page or editing in another tab.
+function refreshAdminCatalog() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('vial-catalog') || 'null');
+    if (Array.isArray(saved)) { products = saved; resetForm(); render(); }
+  } catch {}
+}
+window.addEventListener('pageshow', e => { if (e.persisted) refreshAdminCatalog(); });
+window.addEventListener('storage', e => { if (e.key === 'vial-catalog') refreshAdminCatalog(); });

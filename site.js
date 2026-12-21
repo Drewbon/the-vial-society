@@ -71,3 +71,17 @@ if (settings.email) { el('email').href = 'mailto:' + settings.email; el('email')
 el('year').textContent = new Date().getFullYear();
 renderCatalog(); renderBasket();
 
+
+function refreshStoreCatalog() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('vial-catalog') || 'null');
+    if (!Array.isArray(saved)) return;
+    products.splice(0, products.length, ...saved);
+    el('category').replaceChildren(new Option('All categories', ''));
+    [...new Set(products.map(p => p.category).filter(Boolean))]
+      .forEach(c => el('category').add(new Option(c, c)));
+    renderCatalog(); renderBasket();
+  } catch {}
+}
+window.addEventListener('pageshow', e => { if (e.persisted) refreshStoreCatalog(); });
+window.addEventListener('storage', e => { if (e.key === 'vial-catalog') refreshStoreCatalog(); });

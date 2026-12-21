@@ -2,9 +2,7 @@
 // Use a payment link supplied by your payment provider.
 const checkoutSettings = { whatsapp: '', paymentUrl: '' };
 const ce = id => document.getElementById(id);
-const defaultProducts = catalog.map(([name, size, price, stock = true], i) => ({
-  id: String(i), name: name + ' · ' + size, price, stock
-}));
+const defaultProducts = catalog.map(normalizeCatalogEntry);
 let items = [], saved = {};
 try {
   const custom = JSON.parse(localStorage.getItem('vial-catalog') || 'null');

@@ -1,10 +1,7 @@
 // Add verified products as { id, name, category, description, price }.
 // Prices are in USD. Set email to enable order requests.
 
-const settings = { email: '', products: catalog.map(([name, size, price, stock = true], i) => ({
-  id: String(i), name: name + ' · ' + size, category: /water|prep kit/i.test(name) ? 'Supplies' : 'Products',
-  description: '', price, stock
-})) };
+const settings = { email: '', products: catalog.map(normalizeCatalogEntry) };
 try {
   const saved = JSON.parse(localStorage.getItem('vial-catalog') || 'null');
   if (Array.isArray(saved)) settings.products = saved;
@@ -70,8 +67,6 @@ el('checkout').onclick = () => {
 if (settings.email) { el('email').href = 'mailto:' + settings.email; el('email').hidden = false; el('contact-status').textContent = settings.email; }
 el('year').textContent = new Date().getFullYear();
 renderCatalog(); renderBasket();
-
-
 function refreshStoreCatalog() {
   try {
     const saved = JSON.parse(localStorage.getItem('vial-catalog') || 'null');
@@ -85,3 +80,4 @@ function refreshStoreCatalog() {
 }
 window.addEventListener('pageshow', e => { if (e.persisted) refreshStoreCatalog(); });
 window.addEventListener('storage', e => { if (e.key === 'vial-catalog') refreshStoreCatalog(); });
+

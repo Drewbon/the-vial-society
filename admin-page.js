@@ -1,7 +1,5 @@
 const a = id => document.getElementById(id);
-let products = catalog.map(([name,size,price,stock=true],i) => ({
-  id:String(i), name:name+' · '+size, price, stock, category:'Products', description:''
-}));
+let products = catalog.map(normalizeCatalogEntry);
 try { const saved = JSON.parse(localStorage.getItem('vial-catalog') || 'null'); if (Array.isArray(saved)) products = saved; } catch {}
 let editing = null;
 let imageValue = '';
@@ -80,6 +78,13 @@ a('export').onclick = () => {
   const link=document.createElement('a'); link.href=url; link.download='catalog.json'; link.click();
   setTimeout(() => URL.revokeObjectURL(url),1000);
 };
+a('export-website').onclick = () => {
+  const content = 'const catalog = ' + JSON.stringify(products, null, 2) + ';\n' + normalizeCatalogEntry.toString() + '\n';
+  const url = URL.createObjectURL(new Blob([content], {type:'text/javascript'}));
+  const link = document.createElement('a'); link.href = url; link.download = 'catalog-data.js'; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  a('status').textContent = 'Website catalog exported. Upload it to your GitHub repository to publish.';
+};
 a('import').onchange = async e => {
   if (!e.target.files[0]) return;
   try {
@@ -92,7 +97,6 @@ a('import').onchange = async e => {
   e.target.value='';
 };
 render();
-
 // Refresh after returning to a cached page or editing in another tab.
 function refreshAdminCatalog() {
   try {

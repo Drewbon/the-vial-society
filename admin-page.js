@@ -4,9 +4,31 @@ let products = catalog.map(([name,size,price,stock=true],i) => ({
 }));
 try { const saved = JSON.parse(localStorage.getItem('vial-catalog') || 'null'); if (Array.isArray(saved)) products = saved; } catch {}
 let editing = null;
+let imageValue = '';
+function previewImage(value) {
+  imageValue = value || '';
+  const img = a('image-preview');
+  img.hidden = !imageValue;
+  if (imageValue) img.src = imageValue; else img.removeAttribute('src');
+}
+function resetImage() { a('image-url').value = ''; a('image-file').value = ''; previewImage(''); }
+a('image-url').oninput = () => { a('image-file').value = ''; previewImage(a('image-url').value.trim()); };
+a('remove-image').onclick = resetImage;
+a('image-file').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) throw Error();
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 640 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close();
+    a('image-url').value = ''; previewImage(canvas.toDataURL('image/jpeg', 0.75));
+  } catch { a('status').textContent = 'Could not read that image. Try a JPG, PNG or WebP.'; }
+};
 const panel = document.querySelector('.editor-panel');
 function openEditor() { panel.hidden = false; document.querySelector('.admin-workspace').classList.add('editing'); }
-function resetForm() { editing = null; a('editor').reset(); a('form-title').textContent = 'Add product'; panel.hidden = true; document.querySelector('.admin-workspace').classList.remove('editing'); }
+function resetForm() { editing = null; a('editor').reset(); resetImage(); a('form-title').textContent = 'Add product'; panel.hidden = true; document.querySelector('.admin-workspace').classList.remove('editing'); }
 function persist() {
   try { localStorage.setItem('vial-catalog', JSON.stringify(products)); a('status').textContent = 'Catalog saved in this browser.'; }
   catch { a('status').textContent = 'Storage unavailable. Export your catalog to keep changes.'; }
@@ -31,6 +53,9 @@ function render() {
       editing=p.id; a('form-title').textContent='Edit product'; a('name').value=p.name;
       a('category-input').value=p.category; a('price').value=p.price;
       a('description').value=p.description; a('stock').checked=p.stock; a('name').focus();
+      const image = p.image_url || '';
+      a('image-url').value = image.startsWith('https://') || image.startsWith('http://') ? image : '';
+      a('image-file').value = ''; previewImage(image);
     }), action('Delete', () => {
       if (!confirm('Delete '+p.name+'?')) return;
       products=products.filter(x => x.id!==p.id); resetForm(); persist();
@@ -41,7 +66,7 @@ a('editor').onsubmit = e => {
   e.preventDefault();
   const p = {id:editing ?? ('custom-'+Date.now()+'-'+Math.random().toString(36).slice(2)),
     name:a('name').value.trim(), category:a('category-input').value.trim(),
-    price:Number(a('price').value), description:a('description').value.trim(), stock:a('stock').checked};
+    price:Number(a('price').value), description:a('description').value.trim(), stock:a('stock').checked, image_url:imageValue};
   if (!p.name || !p.category || !Number.isFinite(p.price) || p.price < 0) return;
   const i=products.findIndex(x => x.id===editing);
   if (i<0) products.push(p); else products[i]=p;

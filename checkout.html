@@ -23,4 +23,10 @@
 <label class="choice"><input type="radio" name="method" value="Zelle"> Zelle</label>
 </fieldset><p class="muted">Payment instructions will be provided after your order request is reviewed.</p>
 <button class="button" type="submit">Request order</button><button class="button" type="button" id="whatsapp">WhatsApp option</button><p id="checkout-message" role="status"></p></section>
-</form></main><script src="catalog-data.js"></script><script src="checkout.js"></script></body></html>
+</form></main>
+<dialog id="review-dialog" class="review-dialog"><p class="eyebrow">ORDER STATUS</p><h2>Payment pending</h2>
+<p>Your order details are ready to review. Payment has not been confirmed.</p>
+<div id="review-summary"></div><p id="review-status" role="status"></p>
+<button class="button" id="review-send" type="button">Continue to WhatsApp</button>
+<button class="ack-leave" id="review-close" type="button">Back to details</button></dialog>
+<script src="catalog-data.js"></script><script src="checkout.js"></script></body></html>

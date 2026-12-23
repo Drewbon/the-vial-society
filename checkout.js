@@ -29,8 +29,7 @@ for (const event of ['dragleave','drop']) drop.addEventListener(event, e => { e.
 drop.addEventListener('drop', e => selectProof(e.dataTransfer.files[0]));
 let items = [];
 try {
-  const custom = JSON.parse(localStorage.getItem('vial-catalog') || 'null');
-  const products = Array.isArray(custom) ? custom : catalog.map(normalizeCatalogEntry);
+  const products = catalog.map(normalizeCatalogEntry);
   const basket = JSON.parse(localStorage.getItem('vial-basket') || '{}') || {};
   items = products.filter(p => p.stock && Number(basket[p.id]) > 0)
     .map(p => ({...p, qty:Math.min(99, Math.floor(Number(basket[p.id])))}));

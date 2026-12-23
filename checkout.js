@@ -35,8 +35,18 @@ function orderText() {
 function handoff() {
   if (!items.length) { ce('checkout-message').textContent='Add items to your basket first.'; return; }
   if (!form.reportValidity()) return;
-  if (!checkoutSettings.whatsapp) { ce('checkout-message').textContent='Order submission is not configured yet. No payment was collected.'; return; }
-  window.open('https://wa.me/'+checkoutSettings.whatsapp+'?text='+encodeURIComponent(orderText()), '_blank', 'noopener');
+  const f = Object.fromEntries(new FormData(form));
+  ce('review-summary').textContent = 'Total '+money(subtotal+Number(f.shipping))+' · '+f.method;
+  ce('review-status').textContent = 'This request has not been sent. No payment has been collected.';
+  ce('review-send').disabled = !checkoutSettings.whatsapp;
+  if (!checkoutSettings.whatsapp) ce('review-status').textContent += ' Order delivery is not configured yet.';
+  ce('review-dialog').showModal();
 }
+ce('review-close').onclick = () => ce('review-dialog').close();
+ce('review-send').onclick = () => {
+  if (!checkoutSettings.whatsapp || !form.reportValidity()) return;
+  window.open('https://wa.me/'+checkoutSettings.whatsapp+'?text='+encodeURIComponent(orderText()), '_blank', 'noopener');
+  ce('review-status').textContent = 'WhatsApp opened. Send the message there to submit your request. Payment remains pending.';
+};
 form.onsubmit = e => { e.preventDefault(); handoff(); };
 ce('whatsapp').onclick = handoff;

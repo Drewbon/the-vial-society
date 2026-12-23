@@ -2,10 +2,6 @@
 // Prices are in USD. Set email to enable order requests.
 
 const settings = { email: '', products: catalog.map(normalizeCatalogEntry) };
-try {
-  const saved = JSON.parse(localStorage.getItem('vial-catalog') || 'null');
-  if (Array.isArray(saved)) settings.products = saved;
-} catch {}
 const el = id => document.getElementById(id);
 const money = n => new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'}).format(n);
 let basket = {};
@@ -67,17 +63,3 @@ el('checkout').onclick = () => {
 if (settings.email) { el('email').href = 'mailto:' + settings.email; el('email').hidden = false; el('contact-status').textContent = settings.email; }
 el('year').textContent = new Date().getFullYear();
 renderCatalog(); renderBasket();
-function refreshStoreCatalog() {
-  try {
-    const saved = JSON.parse(localStorage.getItem('vial-catalog') || 'null');
-    if (!Array.isArray(saved)) return;
-    products.splice(0, products.length, ...saved);
-    el('category').replaceChildren(new Option('All categories', ''));
-    [...new Set(products.map(p => p.category).filter(Boolean))]
-      .forEach(c => el('category').add(new Option(c, c)));
-    renderCatalog(); renderBasket();
-  } catch {}
-}
-window.addEventListener('pageshow', e => { if (e.persisted) refreshStoreCatalog(); });
-window.addEventListener('storage', e => { if (e.key === 'vial-catalog') refreshStoreCatalog(); });
-

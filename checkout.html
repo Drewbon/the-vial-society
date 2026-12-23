@@ -1,21 +1,26 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout | The Vial Society</title><link rel="stylesheet" href="style.css"><script src="entry.js"></script></head>
-<body><header><a class="brand" href="index.html"><span class="mark">V</span> THE VIAL SOCIETY</a><a href="index.html#catalog">Back to catalog</a></header>
-<main class="section"><p class="eyebrow">ORDER DETAILS</p><h1>Checkout</h1>
-<div class="checkout-grid"><form id="checkout-form" class="card admin-form">
-<h2>Shipping address</h2>
-<label>Full name<input name="name" autocomplete="name" required></label>
-<label>Email<input name="email" type="email" autocomplete="email" required></label>
-<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
-<label>Street address<input name="street" autocomplete="street-address" required></label>
-<label>Apartment or unit<input name="unit"></label>
-<label>City<input name="city" autocomplete="address-level2" required></label>
-<label>State or region<input name="region" autocomplete="address-level1" required></label>
-<label>Postal code<input name="postal" autocomplete="postal-code" required></label>
-<label>Country<input name="country" autocomplete="country-name" required></label>
-<h2>Payment</h2>
-<label>Payment method<select name="method"><option value="Hosted payment">Hosted payment</option><option value="Arrange via WhatsApp">Arrange via WhatsApp</option></select></label>
-<p class="muted">Card details are entered on the payment provider’s page.</p>
-<button class="button" type="submit">Continue</button><button class="button" type="button" id="whatsapp">Send order via WhatsApp</button>
-<p id="checkout-message" role="status"></p></form>
-<aside class="card"><h2>Order summary</h2><div id="order-summary"></div><p id="order-total"></p></aside></div></main>
-<script src="catalog-data.js"></script><script src="checkout.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout | The Vial Society</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="checkout-style.css"><script src="entry.js"></script></head>
+<body class="checkout-page"><header><a class="brand" href="index.html"><span class="mark">V</span> THE VIAL SOCIETY</a><a href="index.html#catalog">Back to catalog</a></header>
+<main class="checkout-shell"><h1>Checkout</h1><form id="checkout-form">
+<section class="checkout-panel"><h2>Order Summary</h2><div id="order-summary"></div>
+<fieldset><legend>Shipping <span>*</span></legend>
+<label class="choice"><input type="radio" name="shipping" value="10" required> Shipping <strong>$10.00</strong></label>
+<label class="choice"><input type="radio" name="shipping" value="18"> 2nd Day Air Shipping <strong>$18.00</strong></label>
+</fieldset><div class="summary-total"><b>Total</b><strong id="order-total">Select shipping</strong></div></section>
+<section class="checkout-panel"><h2>Your Information</h2>
+<div class="field-grid"><label>First name *<input name="first" autocomplete="given-name" required></label><label>Last name *<input name="last" autocomplete="family-name" required></label></div>
+<label>Email *<input name="email" type="email" autocomplete="email" required></label>
+<label>Username (Telegram / Discord / WhatsApp / TikTok) *<input name="username" placeholder="Username" required></label></section>
+<section class="checkout-panel"><h2>Shipping Address</h2>
+<label>Street address *<input name="street" autocomplete="address-line1" required></label>
+<label>Apt / Suite / Unit (optional)<input name="unit" autocomplete="address-line2"></label>
+<div class="field-grid"><label>City *<input name="city" autocomplete="address-level2" required></label>
+<label>State *<select name="state" autocomplete="address-level1" required><option value="">Select state</option></select></label></div>
+<label>ZIP code *<input name="zip" autocomplete="postal-code" required></label>
+<label>Order Notes (optional)<textarea name="notes" rows="3"></textarea></label></section>
+<section class="checkout-panel"><h2>Payment Information</h2><fieldset><legend>Payment method *</legend>
+<label class="choice"><input type="radio" name="method" value="Cash App" required> Cash App</label>
+<label class="choice"><input type="radio" name="method" value="Venmo"> Venmo</label>
+<label class="choice"><input type="radio" name="method" value="Zelle"> Zelle</label>
+</fieldset><p class="muted">Payment instructions will be provided after your order request is reviewed.</p>
+<button class="button" type="submit">Request order</button><button class="button" type="button" id="whatsapp">WhatsApp option</button><p id="checkout-message" role="status"></p></section>
+</form></main><script src="catalog-data.js"></script><script src="checkout.js"></script></body></html>
